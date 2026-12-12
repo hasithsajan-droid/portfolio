@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasith Sajan — Business Information Systems & ERP Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090B0F',
+            surface: '#11151D',
+            surfaceElevated: '#181E29',
+            borderSubtle: '#232B3A',
+            accentBlue: '#38BDF8',
+            accentIndigo: '#818CF8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090B0F;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232B3A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Frosted Charcoal Card Styling */
+    .glass-card {
+      background: rgba(17, 21, 29, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid #232B3A;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 36px -14px rgba(56, 189, 248, 0.16);
+    }
+
+    /* Subtle Ambient Portrait Glow */
+    .portrait-glow {
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.12) 48%, transparent 74%);
+    }
+
+    /* Architectural Background Grid */
+    .bg-dark-grid {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(35, 43, 58, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 43, 58, 0.35) 1px, transparent 1px);
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASS NAVIGATION BAR                                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-borderSubtle/90 bg-obsidian/85 backdrop-blur-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#top" class="font-display font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-lg bg-surfaceElevated border border-borderSubtle group-hover:border-sky-400/60 flex items-center justify-center text-xs font-mono text-sky-400 transition-colors">
+          HS
+        </span>
+        <div class="flex flex-col">
+          <span class="leading-none">HASITH SAJAN</span>
+          <span class="text-[10px] font-mono text-slate-400 font-normal mt-1 hidden sm:inline">BIS · ERP Functional Consulting</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm text-slate-400 font-medium">
+        <a href="#about" class="hover:text-white transition-colors">Overview</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience &amp; Leadership</a>
+        <a href="#skills" class="hover:text-white transition-colors">Capabilities</a>
+        <a href="#connect" class="hover:text-sky-400 transition-colors">Let's Connect</a>
+      </nav>
+
+      <!-- Header CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openCvModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-lg bg-surfaceElevated text-slate-300 border border-borderSubtle hover:border-slate-600 hover:text-white transition-all"
+        >
+          <span>CV Dossier</span>
+        </button>
+
+        <a
+          href="#connect"
+          class="text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/35 hover:bg-sky-500/25 transition-all"
+        >
+          Connect
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2.5 rounded-lg bg-surfaceElevated border border-borderSubtle text-slate-300 hover:text-white"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderSubtle bg-surface px-4 pt-3 pb-5 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-surfaceElevated">Overview</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-surfaceElevated">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-surfaceElevated">Experience &amp; Leadership</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-surfaceElevated">Capabilities</a>
+      <a href="#connect" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-sky-400 hover:bg-surfaceElevated">Let's Connect</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="openCvModal()"
+          class="w-full py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-surfaceElevated border border-borderSubtle text-slate-200"
+        >
+          View Executive CV Dossier
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION WITH STUDIO PORTRAIT                                  -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative overflow-hidden bg-dark-grid pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-borderSubtle">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-sky-500/10 via-indigo-500/5 to-transparent"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        
+        <!-- Left Column: Editorial Intro -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-surfaceElevated border border-borderSubtle text-xs font-mono text-sky-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>B.Sc. Honours in Business Information Systems • USJ '28</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12]">
+            Bridging <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Business Strategy</span>, ERP Systems &amp; Data Analytics.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+            I am <strong class="font-semibold text-white">Hasith Sajan</strong>, a Business Information Systems undergraduate at the University of Sri Jayewardenepura focused on functional ERP consulting, business process optimization, requirements engineering, and Power BI decision intelligence.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#projects"
+              class="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/20"
+            >
+              Explore Selected Work
+            </a>
+            <a
+              href="#connect"
+              class="px-6 py-3.5 rounded-xl bg-surfaceElevated hover:bg-slate-800 text-slate-200 border border-borderSubtle font-medium text-sm transition-all"
+            >
+              Let's Connect
+            </a>
+            <a
+              href="https://lk.linkedin.com/in/hasith-sajan-6a2608347"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-3.5 rounded-xl bg-surface hover:bg-surfaceElevated text-slate-300 hover:text-sky-400 border border-borderSubtle font-mono text-xs transition-all inline-flex items-center gap-2"
+            >
+              <span>LinkedIn</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-borderSubtle/80 max-w-xl">
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-white font-display">1.9333</p>
+              <p class="text-xs text-slate-400 mt-0.5">A/L Z-Score (Rank 15)</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-white font-display">4+ Core</p>
+              <p class="text-xs text-slate-400 mt-0.5">Enterprise &amp; UX Systems</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-white font-display">2026–27</p>
+              <p class="text-xs text-slate-400 mt-0.5">Leo Club President</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Studio Portrait Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- Ambient Sky & Indigo Glow -->
+            <div class="absolute -inset-4 portrait-glow rounded-3xl pointer-events-none"></div>
+
+            <!-- Sleek Framed Card -->
+            <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-gradient-to-b from-slate-800/90 to-surface shadow-2xl">
+              <!-- Top Metadata Strip -->
+              <div class="px-4 py-2.5 bg-surface/95 border-b border-borderSubtle flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  PORTRAIT // 01
+                </span>
+                <span>USJ · FMSC · DIT</span>
+              </div>
+
+              <!-- Studio Portrait Image Container -->
+              <div class="aspect-[4/5] w-full bg-gradient-to-b from-slate-100 via-slate-200 to-slate-300 overflow-hidden flex items-end justify-center relative">
+                <img
+                  src="file_00000000dea481f4af20fad4851f556a.png"
+                  alt="Hasith Sajan — Studio Portrait"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x750/11151D/38BDF8?text=Hasith+Sajan';"
+                />
+              </div>
+
+              <!-- Caption Bar -->
+              <div class="p-4 bg-surface/95 border-t border-borderSubtle flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-white font-display">Hasith Sajan</p>
+                  <p class="text-xs text-slate-400 font-mono">Colombo, Sri Lanka</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/25 text-[11px] font-mono text-sky-300">
+                  BIS '28
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PROJECTS SECTION (FILTERABLE + INTERACTIVE CASE STUDY MODAL)       -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Selected Systems &amp; Case Studies</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Projects</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div role="tablist" aria-label="Filter Projects" class="flex flex-wrap gap-2" id="project-filters">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition-all"
+            >
+              All (4)
+            </button>
+            <button
+              type="button"
+              data-filter="enterprise"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-surfaceElevated text-slate-300 border border-borderSubtle hover:text-white transition-all"
+            >
+              Enterprise &amp; FinTech
+            </button>
+            <button
+              type="button"
+              data-filter="mobility"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-surfaceElevated text-slate-300 border border-borderSubtle hover:text-white transition-all"
+            >
+              Smart Mobility
+            </button>
+            <button
+              type="button"
+              data-filter="social"
+              class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-surfaceElevated text-slate-300 border border-borderSubtle hover:text-white transition-all"
+            >
+              Wellbeing &amp; Impact
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+          <!-- Project 1: Settle It -->
+          <article
+            data-category="enterprise"
+            onclick="openProjectModal('settle-it')"
+            class="glass-card cursor-pointer group rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">B2B FinTech • USJ KickStart</span>
+                <span class="text-xs font-mono text-slate-400 group-hover:text-sky-400 transition-colors">2026 ↗</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors mb-2">
+                Settle It — Invoice Financing Platform
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Digital B2B marketplace connecting small and medium enterprises (SMEs) with private lenders to unlock working capital from unpaid invoices through structured risk workflows.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Business Process Modeling</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Figma</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Python</span>
+              </div>
+              <span class="text-xs font-mono text-sky-400 group-hover:underline">Case Study →</span>
+            </div>
+          </article>
+
+          <!-- Project 2: ParkMate -->
+          <article
+            data-category="enterprise"
+            onclick="openProjectModal('parkmate')"
+            class="glass-card cursor-pointer group rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Operations &amp; Database Systems</span>
+                <span class="text-xs font-mono text-slate-400 group-hover:text-indigo-400 transition-colors">2026 ↗</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors mb-2">
+                ParkMate — Parking Management Platform
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Full-stack reservation and facility oversight system featuring customer booking portals and real-time administrator capacity analytics backed by relational SQL schemas.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">MySQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">PHP</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Figma</span>
+              </div>
+              <span class="text-xs font-mono text-indigo-400 group-hover:underline">Case Study →</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Sahurda -->
+          <article
+            data-category="social"
+            onclick="openProjectModal('sahurda')"
+            class="glass-card cursor-pointer group rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Digital Health • Trilingual Platform</span>
+                <span class="text-xs font-mono text-slate-400 group-hover:text-emerald-400 transition-colors">2026 ↗</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
+                Sahurda (සහෘද) — Mental Wellbeing Companion
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Trilingual wellbeing companion and clinical referral bridge connecting Sri Lankan users with local doctors through accessible, empathetic digital workflows.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Requirements Engineering</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">SQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">UI/UX Design</span>
+              </div>
+              <span class="text-xs font-mono text-emerald-400 group-hover:underline">Case Study →</span>
+            </div>
+          </article>
+
+          <!-- Project 4: CityLink -->
+          <article
+            data-category="mobility"
+            onclick="openProjectModal('citylink')"
+            class="glass-card cursor-pointer group rounded-2xl p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Public Transit UX &amp; Telemetry</span>
+                <span class="text-xs font-mono text-slate-400 group-hover:text-sky-400 transition-colors">2025 ↗</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors mb-2">
+                CityLink — Real-Time Bus Tracking App
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Commuter-centric public transit tracking interface focused on route predictability, live arrival telemetry, and accessible multimodal navigation across Colombo corridors.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Figma</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-surfaceElevated text-xs font-mono text-slate-300">User Research</span>
+              </div>
+              <span class="text-xs font-mono text-sky-400 group-hover:underline">Case Study →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. EXPERIENCE, EDUCATION & LEADERSHIP SECTION                         -->
+    <!-- ===================================================================== -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left Column: Experience & Academic Credentials -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Background</p>
+            <h2 class="text-3xl font-bold text-white">Experience &amp; Education</h2>
+          </div>
+
+          <!-- Banking Experience Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-l-2 border-l-sky-400">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded">2024 • 6 Months</span>
+              <span class="text-xs font-mono text-slate-400">Welimada</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Bank Teller — Banking Operations</h3>
+            <p class="text-sm font-medium text-sky-300">People's Bank</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Executed front-office financial transactions, customer account reconciliation, compliance verification, and retail banking operations in a high-accuracy service environment.
+            </p>
+          </div>
+
+          <!-- Education Stack -->
+          <div class="space-y-4">
+            <!-- B.Sc. Honours in BIS -->
+            <div class="glass-card rounded-2xl p-6 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-indigo-400">2024 — Present</span>
+                <span class="text-xs font-mono text-slate-400">Nugegoda</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">B.Sc. Honours in Business Information Systems</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Department of Information Technology, Faculty of Management Studies and Commerce, University of Sri Jayewardenepura
+              </p>
+            </div>
+
+            <!-- G.C.E. A/L -->
+            <div class="glass-card rounded-2xl p-6 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-sky-400">G.C.E. Advanced Level — Commerce Stream</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Bandarawela Central College</h3>
+              <p class="text-sm text-slate-300">
+                3 A's (Economics, Business Studies, Accounting) • Z-Score: <strong class="text-white font-mono">1.9333</strong> (District Rank: <strong class="text-sky-300 font-mono">15</strong>)
+              </p>
+            </div>
+
+            <!-- G.C.E. O/L -->
+            <div class="glass-card rounded-2xl p-6 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-slate-400">G.C.E. Ordinary Level</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Vijaya College, Welimada</h3>
+              <p class="text-sm text-slate-300 font-mono">
+                Results: <span class="text-white font-semibold">A3, B4, C2</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Leadership & Campus Involvement -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-indigo-400 mb-2">Community &amp; Campus</p>
+            <h2 class="text-3xl font-bold text-white">Leadership &amp; Involvement</h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- President — Leo Club of Colombo Legacy -->
+            <div class="glass-card rounded-2xl p-6 border-l-2 border-l-indigo-400">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white">President</h3>
+                <span class="text-xs font-mono text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded">2026 — 2027</span>
+              </div>
+              <p class="text-sm font-medium text-indigo-300 mb-2">Leo Club of Colombo Legacy (Leo District 306 D7)</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Leading executive governance, community service initiatives including <em>Seeds for Success</em>, stakeholder partnerships, and club administration.
+              </p>
+            </div>
+
+            <!-- Performance Crew Member — Sparsha '26 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white">Performance Crew Member — Sparsha '26</h3>
+                <span class="text-xs font-mono text-slate-400">2026</span>
+              </div>
+              <p class="text-sm font-medium text-sky-300 mb-2">Student Association of Information Technology (S@IT), University of Sri Jayewardenepura</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Contributed to stage production, live event coordination, and team choreography for S@IT's annual cultural showcase.
+              </p>
+            </div>
+
+            <!-- Performance Crew Member — Lumoria '25 -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white">Performance Crew Member — Lumoria '25</h3>
+                <span class="text-xs font-mono text-slate-400">2025</span>
+              </div>
+              <p class="text-sm font-medium text-indigo-300 mb-2">Leo Club of University of Sri Jayewardenepura</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Contributed to live stage execution and performance coordination for the university Leo Club's annual cultural and fundraising production.
+              </p>
+            </div>
+
+            <!-- Active Member — S@IT -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white">Active Member</h3>
+                <span class="text-xs font-mono text-slate-400">2025 — Present</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300">Student Association of Information Technology (S@IT), University of Sri Jayewardenepura</p>
+            </div>
+
+            <!-- President — Buddhist Society -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-white">President</h3>
+                <span class="text-xs font-mono text-slate-400">2022 — 2023</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300">Buddhist Society, Bandarawela Central College</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CAPABILITIES & SKILLS SECTION                                      -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Core Competencies</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Functional &amp; Technical Stack</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Column 1: Enterprise & Business Analysis -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <h3 class="text-base font-bold text-white border-b border-borderSubtle pb-3.5">Enterprise &amp; Business Analysis</h3>
+            <ul class="space-y-4 text-sm text-slate-300">
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Requirements Gathering</span>
+                  <span class="font-mono text-sky-400">90%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-sky-400" style="width: 90%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Business Process Mapping</span>
+                  <span class="font-mono text-sky-400">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-sky-400" style="width: 85%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>ERP Functional Workflows</span>
+                  <span class="font-mono text-sky-400">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-sky-400" style="width: 85%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Microsoft Visio &amp; Documentation</span>
+                  <span class="font-mono text-sky-400">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-sky-400" style="width: 85%"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Data & Decision Intelligence -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <h3 class="text-base font-bold text-white border-b border-borderSubtle pb-3.5">Data &amp; Decision Intelligence</h3>
+            <ul class="space-y-4 text-sm text-slate-300">
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Microsoft Power BI &amp; DAX</span>
+                  <span class="font-mono text-indigo-400">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-indigo-400" style="width: 85%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>SQL / MySQL / MariaDB</span>
+                  <span class="font-mono text-indigo-400">80%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-indigo-400" style="width: 80%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Python Data Analysis</span>
+                  <span class="font-mono text-indigo-400">75%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-indigo-400" style="width: 75%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Microsoft Excel &amp; Access</span>
+                  <span class="font-mono text-indigo-400">80%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-indigo-400" style="width: 80%"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Design, Prototyping & Languages -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <h3 class="text-base font-bold text-white border-b border-borderSubtle pb-3.5">Design, Prototyping &amp; Languages</h3>
+            <ul class="space-y-4 text-sm text-slate-300">
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>Figma Enterprise UI/UX</span>
+                  <span class="font-mono text-emerald-400">85%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-400" style="width: 85%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>HTML, CSS &amp; JavaScript</span>
+                  <span class="font-mono text-emerald-400">75%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-400" style="width: 75%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between mb-1.5">
+                  <span>PHP Web Integration</span>
+                  <span class="font-mono text-emerald-400">70%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surfaceElevated overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-400" style="width: 70%"></div>
+                </div>
+              </li>
+              <li class="pt-1">
+                <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                  <span>LANGUAGES</span>
+                  <span class="text-emerald-400">TRILINGUAL</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs font-mono">
+                  <div class="p-2 rounded-lg bg-surfaceElevated border border-borderSubtle">
+                    <p class="text-white font-semibold">Sinhala</p>
+                    <p class="text-sky-400 mt-0.5">100%</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-surfaceElevated border border-borderSubtle">
+                    <p class="text-white font-semibold">English</p>
+                    <p class="text-sky-400 mt-0.5">85%</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-surfaceElevated border border-borderSubtle">
+                    <p class="text-white font-semibold">Tamil</p>
+                    <p class="text-sky-400 mt-0.5">60%</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. LET'S CONNECT SECTION (EXECUTIVE NETWORKING & INTERACTIVE FORM)    -->
+    <!-- ===================================================================== -->
+    <section id="connect" class="py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/10 blur-3xl"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+            <!-- Left Column: Invitation & Direct Channels -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-xs font-mono text-sky-300">
+                Professional Networking &amp; Collaboration
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Let's Connect</h2>
+
+              <p class="text-slate-300 text-base leading-relaxed">
+                Whether you would like to exchange ideas on ERP systems, business analytics, digital product design, or explore meaningful collaborations, I welcome the conversation.
+              </p>
+
+              <!-- Direct Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="mailto:hasithsajan@gmail.com"
+                  class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/20"
+                >
+                  hasithsajan@gmail.com
+                </a>
+                <a
+                  href="https://lk.linkedin.com/in/hasith-sajan-6a2608347"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-5 py-3 rounded-xl bg-surfaceElevated hover:bg-slate-800 text-white border border-borderSubtle font-medium text-sm transition-all"
+                >
+                  LinkedIn Profile
+                </a>
+                <button
+                  type="button"
+                  onclick="copyPhone()"
+                  id="phone-btn"
+                  class="px-5 py-3 rounded-xl bg-surfaceElevated hover:bg-slate-800 text-slate-300 border border-borderSubtle font-mono text-xs transition-all"
+                >
+                  +94 75 145 2983 (Copy)
+                </button>
+              </div>
+
+              <!-- Location & Academic Metadata -->
+              <div class="pt-4 border-t border-borderSubtle/80 text-xs font-mono text-slate-400 space-y-1.5">
+                <p>University of Sri Jayewardenepura, Gangodawila, Nugegoda</p>
+                <p class="text-slate-500">Available for professional discussions, advisory sessions, and systems collaborations.</p>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Message Form -->
+            <div class="lg:col-span-6">
+              <form id="connect-form" class="p-6 rounded-2xl bg-obsidian/70 border border-borderSubtle space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sender-name" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Your Name *</label>
+                    <input
+                      id="sender-name"
+                      type="text"
+                      required
+                      placeholder="e.g., Kasun Perera"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="sender-email" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Email Address *</label>
+                    <input
+                      id="sender-email"
+                      type="email"
+                      required
+                      placeholder="name@company.com"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sender-topic" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Topic</label>
+                  <select
+                    id="sender-topic"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-sm text-white focus:outline-none focus:border-sky-400 transition-colors"
+                  >
+                    <option value="ERP Systems & Process Optimization">ERP Systems &amp; Process Optimization</option>
+                    <option value="Business Analytics & Power BI">Business Analytics &amp; Power BI</option>
+                    <option value="Digital Product Design & Collaboration">Digital Product Design &amp; Collaboration</option>
+                    <option value="Professional Networking">Professional Networking</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Message *</label>
+                  <textarea
+                    id="sender-message"
+                    rows="3"
+                    required
+                    placeholder="Share a brief note to start a conversation..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-slate-950 font-semibold text-sm transition-all shadow-md"
+                >
+                  Send Message
+                </button>
+
+                <!-- Instant Confirmation Banner -->
+                <div
+                  id="form-confirmation"
+                  class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed"
+                >
+                  Thank you for reaching out! Your message has been formatted and is ready to send to <span class="font-mono font-semibold text-white">hasithsajan@gmail.com</span>.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-borderSubtle py-8 text-center text-xs text-slate-500 font-mono">
+    <p>© 2026 Hasith Sajan • Business Information Systems • University of Sri Jayewardenepura</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CASE STUDY MODAL                                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl bg-surface border border-borderSubtle shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 border-b border-borderSubtle flex items-start justify-between gap-4 bg-obsidian/60">
+        <div>
+          <span id="modal-category" class="inline-block text-xs font-mono text-sky-400 uppercase tracking-wider mb-1">Category</span>
+          <h3 id="modal-title" class="text-2xl font-bold text-white">Project Title</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Close modal"
+          class="p-2 rounded-lg bg-surfaceElevated text-slate-400 hover:text-white border border-borderSubtle transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">Business Context &amp; Problem</h4>
+          <p id="modal-problem" class="text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">Functional Approach &amp; Architecture</h4>
+          <p id="modal-role" class="text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Key Deliverables</h4>
+          <ul id="modal-deliverables" class="space-y-2 text-sm text-slate-200"></ul>
+        </div>
+        <div class="pt-4 border-t border-borderSubtle">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Technologies</h4>
+          <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EXECUTIVE CV MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="cv-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cv-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl bg-surface border border-borderSubtle shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-borderSubtle flex items-center justify-between bg-obsidian/60">
+        <span id="cv-modal-title" class="text-xs font-mono uppercase tracking-wider text-sky-400">Executive CV Dossier — Hasith Sajan</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 hover:bg-sky-400 transition-colors"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            type="button"
+            onclick="closeCvModal()"
+            aria-label="Close CV Modal"
+            class="p-1.5 rounded-lg bg-surfaceElevated text-slate-400 hover:text-white border border-borderSubtle"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5 max-h-[75vh] overflow-y-auto text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderSubtle">
+          <div>
+            <h4 class="text-2xl font-bold text-white">Hasith Sajan</h4>
+            <p class="text-xs font-mono text-sky-400 mt-0.5">B.Sc. (Hons) Business Information Systems • USJ '28</p>
+          </div>
+          <div class="text-xs font-mono text-slate-400 sm:text-right">
+            <p>hasithsajan@gmail.com</p>
+            <p>+94 75 145 2983</p>
+          </div>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+          Business Information Systems undergraduate at the University of Sri Jayewardenepura focused on functional ERP consulting, business process optimization, requirements engineering, and Power BI analytics. Experienced in retail banking operations at People's Bank and serving as President of the Leo Club of Colombo Legacy (2026–2027).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-obsidian/70 border border-borderSubtle">
+            <p class="text-[11px] font-mono uppercase text-sky-400 mb-1">Academic Credentials</p>
+            <p class="font-semibold text-white text-xs">B.Sc. Honours in Business Information Systems</p>
+            <p class="text-xs text-slate-400">University of Sri Jayewardenepura (2024–Present)</p>
+            <p class="text-xs text-slate-300 mt-2">G.C.E. A/L: 3 A's • Z-Score 1.9333 (District Rank 15)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/70 border border-borderSubtle">
+            <p class="text-[11px] font-mono uppercase text-indigo-400 mb-1">Core Capabilities</p>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Requirements Gathering (90%), Business Process Mapping (85%), ERP Functional Workflows (85%), Power BI &amp; DAX (85%), SQL/MySQL (80%), Python (75%), Figma (85%).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERACTIVITY                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    const CASE_STUDIES = {
+      'settle-it': {
+        category: 'B2B FinTech • USJ KickStart (2026)',
+        title: 'Settle It — Invoice Financing Platform',
+        problem:
+          'Small and medium enterprises (SMEs) frequently face cash-flow gaps due to extended B2B invoice payment cycles, while private lenders lack a structured digital platform to evaluate and fund verified receivables.',
+        role:
+          'Led business process modeling, stakeholder requirements gathering, and end-to-end UX prototyping to structure dual-sided SME onboarding, invoice verification workflows, and lender funding dashboards.',
+        deliverables: [
+          'End-to-end invoice submission, risk evaluation, and funding lifecycle process diagrams',
+          'High-fidelity interactive Figma prototypes for SME borrowers and private lenders',
+          'Python-based workflow modeling for financing fee and repayment schedules',
+        ],
+        tech: ['Business Process Modeling', 'Figma', 'Python'],
+      },
+      'parkmate': {
+        category: 'Operations & Database Systems (2026)',
+        title: 'ParkMate — Parking Management Platform',
+        problem:
+          'Commercial parking facilities experience manual bay allocation bottlenecks, uncoordinated reservations, and limited real-time utilization visibility for facility administrators.',
+        role:
+          'Designed and engineered a full-stack parking reservation and facility oversight system connecting customer slot booking portals with administrator capacity analytics.',
+        deliverables: [
+          'Customer slot search, reservation scheduling, and entry/exit tracking portal',
+          'Administrator oversight dashboard for real-time bay occupancy and revenue reporting',
+          'Normalized MySQL relational database integrated with PHP and JavaScript',
+        ],
+        tech: ['MySQL', 'PHP', 'JavaScript', 'Figma'],
+      },
+      'sahurda': {
+        category: 'Digital Health • Trilingual Platform (2026)',
+        title: 'Sahurda (සහෘද) — Mental Wellbeing Companion',
+        problem:
+          'Individuals seeking accessible mental wellbeing support and medical consultations often encounter language barriers and fragmented appointment referral workflows.',
+        role:
+          'Co-architected a trilingual wellbeing companion and clinical referral bridge connecting Sri Lankan users with local doctors through accessible digital workflows.',
+        deliverables: [
+          'Trilingual user experience flows supporting Sinhala, English, and Tamil speakers',
+          'Clinical directory and doctor-connecting consultation scheduling workflows',
+          'Python application logic backed by structured SQL user and referral records',
+        ],
+        tech: ['Requirements Engineering', 'Python', 'SQL', 'UI/UX Design'],
+      },
+      'citylink': {
+        category: 'Public Transit UX & Telemetry (2025)',
+        title: 'CityLink — Real-Time Bus Tracking App',
+        problem:
+          'Daily public transit commuters across Colombo corridors face uncertainty around live vehicle locations, route transfers, and arrival times.',
+        role:
+          'Conducted commuter user research and designed an intuitive transit tracking interface paired with Python route-matching concepts to improve arrival predictability.',
+        deliverables: [
+          'Commuter journey maps and interactive high-fidelity Figma mobile prototypes',
+          'Live route lookup, stop proximity alerts, and ETA visualization screens',
+          'Python prototype logic for schedule and route telemetry processing',
+        ],
+        tech: ['Figma', 'Python', 'User Research'],
+      },
+    };
+
+    // Toast notification helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surfaceElevated border border-sky-500/40 text-xs font-medium text-white shadow-2xl transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projects-grid article');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-sky-500', 'text-slate-950', 'font-semibold');
+          b.classList.add('bg-surfaceElevated', 'text-slate-300', 'border', 'border-borderSubtle');
+        });
+        btn.classList.add('bg-sky-500', 'text-slate-950', 'font-semibold');
+        btn.classList.remove('bg-surfaceElevated', 'text-slate-300', 'border', 'border-borderSubtle');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Case Study Modal Functions
+    const projectModal = document.getElementById('project-modal');
+
+    function openProjectModal(id) {
+      const study = CASE_STUDIES[id];
+      if (!study) return;
+
+      document.getElementById('modal-category').textContent = study.category;
+      document.getElementById('modal-title').textContent = study.title;
+      document.getElementById('modal-problem').textContent = study.problem;
+      document.getElementById('modal-role').textContent = study.role;
+
+      document.getElementById('modal-deliverables').innerHTML = study.deliverables
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5 text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+            <span>${item}</span>
+          </li>`
+        )
+        .join('');
+
+      document.getElementById('modal-tech').innerHTML = study.tech
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-surfaceElevated text-slate-200 border border-borderSubtle">${t}</span>`
+        )
+        .join('');
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // CV Modal Functions
+    const cvModal = document.getElementById('cv-modal');
+
+    function openCvModal() {
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) closeCvModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCvModal();
+      }
+    });
+
+    // Copy Phone Number using document.execCommand('copy')
+    function copyPhone() {
+      const phone = '+94 75 145 2983';
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = phone;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const btn = document.getElementById('phone-btn');
+        btn.textContent = 'Copied to Clipboard ✓';
+        showToast(`Copied ${phone} to clipboard`);
+        setTimeout(() => {
+          btn.textContent = '+94 75 145 2983 (Copy)';
+        }, 2200);
+      } catch (err) {
+        showToast('Please copy +94 75 145 2983 manually.');
+      }
+    }
+
+    // Interactive Contact Form Submission
+    const connectForm = document.getElementById('connect-form');
+    const formConfirmation = document.getElementById('form-confirmation');
+
+    connectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const topic = document.getElementById('sender-topic').value;
+      const message = document.getElementById('sender-message').value.trim();
+
+      formConfirmation.classList.remove('hidden');
+      showToast('Message prepared for hasithsajan@gmail.com');
+
+      const subject = encodeURIComponent(`[Let's Connect] ${topic} — ${name}`);
+      const body = encodeURIComponent(
+        `Hello Hasith,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}\n`
+      );
+
+      setTimeout(() => {
+        window.location.href = `mailto:hasithsajan@gmail.com?subject=${subject}&body=${body}`;
+      }, 450);
+    });
+  </script>
+</body>
+</html>
